@@ -1,0 +1,18 @@
+{
+  "project": {
+    "name": "",
+    "idea": "",
+    "decisionTarget": 0,
+    "lifecycle": "discovery",
+    "host": ""
+  },
+  "decisions": [],
+  "workstreams": [],
+  "contracts": [],
+  "handoffs": [],
+  "risks": [],
+  "acceptance": [],
+  "phases": [],
+  "history": [],
+  "codeApproved": false
+}

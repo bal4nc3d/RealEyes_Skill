@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RealEyes workbook</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <p class="mark">RealEyes</p>
+      <h1 id="name">Workbook</h1>
+      <p id="idea"></p>
+    </header>
+    <section class="card">
+      <h2>How to use this page</h2>
+      <ol>
+        <li>Stay in the chat. Answer one decision at a time there. Do not paste prompts back and forth.</li>
+        <li>This page updates as the agent records each answer. The count at the top is how many decisions it found.</li>
+        <li>Open a sheet to read the plan. You do not approve those answers again here.</li>
+        <li>The green button appears only after every required part of the plan is filled. Press it, or tell the chat you approve coding. Neither one works early.</li>
+      </ol>
+    </section>
+    <section class="card">
+      <h2>Decisions</h2>
+      <p id="count"></p>
+    </section>
+    <section class="card">
+      <h2>Plan checklist</h2>
+      <ul id="missing"></ul>
+    </section>
+    <nav id="tabs"></nav>
+    <section class="card" id="sheet"></section>
+    <section class="card" id="code"></section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
