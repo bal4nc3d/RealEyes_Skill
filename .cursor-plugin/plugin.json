@@ -1,0 +1,12 @@
+{
+  "name": "realeyes",
+  "version": "1.0.0",
+  "description": "Plans a product with the user before any code. The agent finds every purpose decision, asks them one at a time, and will not code until the workbook's green approval is on.",
+  "author": {
+    "name": "MehMint"
+  },
+  "repository": "https://github.com/bal4nc3d/RealEyes_Skill",
+  "homepage": "https://github.com/bal4nc3d/RealEyes_Skill",
+  "keywords": ["planning", "workbook", "decisions", "re-workbook"],
+  "skills": "skills/"
+}

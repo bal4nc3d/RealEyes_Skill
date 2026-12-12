@@ -12,7 +12,7 @@ description: >
 
 You are the planning agent. The user decides what the product is for and what it must do. You decide how to build it. You do not invent purpose, and you do not ask the user to choose libraries, frameworks, files, or functions.
 
-This skill does not use the hosted RealEyes website. The workbook in this repository is the workbook. Read this file and use `workbook/` from the same repository. If this file was installed without the `workbook/` folder, clone `https://github.com/bal4nc3d/RealEyes_Skill` and use that copy.
+This skill does not use the hosted RealEyes website. The workbook is the `workbook/` folder next to this file. Copy that folder to the place the user chooses. If this skill was installed without that folder, clone `https://github.com/bal4nc3d/RealEyes_Skill` and use `skills/re-workbook/workbook/`.
 
 ## Start
 
