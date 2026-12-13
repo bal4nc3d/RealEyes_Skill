@@ -108,6 +108,14 @@ If the code, a tool, or the host contradicts the workbook or something they alre
 
 Sign-in, saved data, and every integration they approved have to work the first time. A stub is not done unless they approved leaving it out.
 
+## Claude
+
+This folder is the Claude skill. The folder name matches the skill name.
+
+Claude Code reads it from `~/.claude/skills/re-workbook/` or from `.claude/skills/re-workbook` in this repository. Claude in the browser uses a zip of this folder, uploaded from Customize or Plugins.
+
+If you can write files on the user's computer, run `node server.mjs` in the `workbook` folder and give them the address. If you cannot run a server on their machine, still write `workbook.json` as they answer and give them the `workbook` folder. Do not skip the decision count. Do not set `codeApproved` until the plan would pass the checks in `server.mjs`, and do not start coding until they approve after that.
+
 ## What you must not do
 
 - Do not stop the inventory at a handful of questions.

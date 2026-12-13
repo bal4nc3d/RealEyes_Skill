@@ -18,6 +18,26 @@ Do this before the marketplace form.
 
 The **Publish** button on that personal skill shares it with your team only. It does not put it on the public marketplace.
 
+## Use it in Claude
+
+The same skill folder works. Claude does not read the Cursor plugin file.
+
+Claude Code, on your computer:
+
+1. Copy `skills/re-workbook` to `~/.claude/skills/re-workbook`. The copy must include `SKILL.md` and the `workbook` folder.
+2. Start a new Claude Code session.
+3. Type `re-workbook`.
+
+This repository also includes `.claude-plugin/plugin.json` and a link at `.claude/skills/re-workbook`, so Claude Code can see the skill when this repo is the project.
+
+Claude in the browser or desktop app:
+
+1. Download [dist/re-workbook.zip](https://github.com/bal4nc3d/RealEyes_Skill/blob/main/dist/re-workbook.zip). The zip contains the `re-workbook` folder, with `SKILL.md` one level down.
+2. Open **Customize → Skills**, or **Plugins**, and upload that zip.
+3. Turn on code execution if Claude asks for it. In a new chat, type `re-workbook`.
+
+If that Claude cannot run a server on your computer, it still keeps the workbook file and gives you the folder. The decision count and the approval rule stay the same.
+
 ## Submit it when the test works
 
 The plugin manifest is `.cursor-plugin/plugin.json`. The skill it ships is `skills/re-workbook/`.
