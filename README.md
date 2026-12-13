@@ -1,5 +1,7 @@
 # RealEyes skill
 
+<p align="center"><img src="logo.jpg" alt="RealEyes" width="280"></p>
+
 This is the agent-skill version of RealEyes. It is not the hosted RealEyes site, and it does not change that project.
 
 An agent reads this skill, builds the workbook where the user wants it, and runs the planning protocol in the same chat. The user types `re-workbook`. They do not copy a prompt back and forth.
@@ -40,7 +42,7 @@ If that Claude cannot run a server on your computer, it still keeps the workbook
 
 ## License
 
-The license is `LICENSE`. You may use the skill, change it, and fork it, including to plan a product you sell. You may not sell the skill itself, or charge for access to it, without prior written consent from MehMint. The credit to MehMint stays. A contribution is accepted under that same license. Cursor and Claude may list the skill on their public skill pages.
+The license is `LICENSE`. You may use the skill, change it, and fork it, including to plan a product you sell. You may not sell the skill itself, or charge for access to it, without prior written consent from bal4nc3d. The credit to bal4nc3d stays. A contribution is accepted under that same license. Cursor and Claude may list the skill on their public skill pages.
 
 ## Submit it when the test works
 
