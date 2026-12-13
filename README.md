@@ -38,6 +38,10 @@ Claude in the browser or desktop app:
 
 If that Claude cannot run a server on your computer, it still keeps the workbook file and gives you the folder. The decision count and the approval rule stay the same.
 
+## License
+
+The license is `LICENSE`. You may use the skill, change it, and fork it, including to plan a product you sell. You may not sell the skill itself, or charge for access to it, without prior written consent from MehMint. The credit to MehMint stays. A contribution is accepted under that same license. Cursor and Claude may list the skill on their public skill pages.
+
 ## Submit it when the test works
 
 The plugin manifest is `.cursor-plugin/plugin.json`. The skill it ships is `skills/re-workbook/`.

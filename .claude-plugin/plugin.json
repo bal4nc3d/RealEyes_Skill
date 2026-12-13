@@ -1,5 +1,6 @@
 {
   "name": "realeyes",
   "description": "Plans a product with the user before any code. The agent finds every purpose decision, asks them one at a time, and will not code until the workbook's green approval is on.",
+  "license": "LicenseRef-RealEyes-1.0",
   "skills": ["./skills/"]
 }

@@ -7,6 +7,6 @@
   },
   "repository": "https://github.com/bal4nc3d/RealEyes_Skill",
   "homepage": "https://github.com/bal4nc3d/RealEyes_Skill",
-  "keywords": ["planning", "workbook", "decisions", "re-workbook"],
+  "license": "LicenseRef-RealEyes-1.0",
   "skills": "skills/"
 }
