@@ -2,6 +2,8 @@
   "project": {
     "name": "",
     "idea": "",
+    "mode": "",
+    "source": "",
     "decisionTarget": 0,
     "lifecycle": "discovery",
     "host": ""
@@ -14,5 +16,6 @@
   "acceptance": [],
   "phases": [],
   "history": [],
-  "codeApproved": false
+  "codeApproved": false,
+  "bypassConfirmations": 0
 }

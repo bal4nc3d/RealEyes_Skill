@@ -2,10 +2,9 @@
 name: re-workbook
 description: >
   RealEyes planning skill. Use when the user types re-workbook, asks to plan a
-  product before coding, or tells you to follow the RealEyes_Skill GitHub repo.
-  Build the included workbook where the user chooses, find every purpose
-  decision before writing code, ask those decisions one at a time, and do not
-  code until the workbook's green approval is on.
+  product before coding, or wants to replan a project that has turned into
+  spaghetti. Build the workbook, confirm every purpose decision, and do not
+  code until the plan is approved or the user passes the three bypass warnings.
 ---
 
 # RealEyes skill
@@ -20,7 +19,25 @@ When the user types `re-workbook`, or asks you to follow this repo, do this befo
 
 Ask one question, as a selection window, with one recommendation and why:
 
-Where should this workbook live?
+Are you starting a new project, or rebuilding one that has turned into spaghetti?
+
+- A. New project.
+- B. Rebuild an existing project. Read the code and replan it before changing it.
+- C. Custom. They describe which.
+
+Wait. Write the choice on `project.mode` as `new` or `rebuild`.
+
+If they are rebuilding, ask where the project is. One selection window:
+
+- A. A GitHub repository. They give the address.
+- B. A folder on this computer. They give the path.
+- C. Somewhere else. They tell you where to find the files.
+
+Open that project and read the source before you write a plan. Do not rewrite the code yet. Write the location on `project.source`.
+
+From the files, separate three things. What the project was clearly built to do. A choice the code made because nobody decided it. Code that does something nobody requested. Where you are not sure what a function or an outcome is for, stop and ask what they actually wanted. Do not invent the intention. Unspecified code becomes a decision to keep it, change it, or remove it. The rebuild is a plan of this project, not a new product.
+
+Then ask where the workbook should live:
 
 - A. In this agent's workspace, so you can open it beside the chat.
 - B. In a folder on your computer.
@@ -31,7 +48,7 @@ Wait for the answer. Then copy `workbook/` into that place, keep `server.mjs`, `
 
 Then tell them, in a few sentences, what they will see: the decision count, the sheets, and that the green button is absent until the plan is finished. They stay in this chat. They do not copy a prompt into another chat.
 
-Write their product name and description into `workbook.json` under `project`. Leave `codeApproved` false.
+Write their product name and description into `workbook.json` under `project`. Leave `codeApproved` false and `bypassConfirmations` at 0.
 
 ## Find the decisions before you ask any
 
@@ -88,11 +105,13 @@ Do this yourself. Ask them only when a purpose is still open.
 
 Do not mention approving coding, and do not tell them to press the button, until `/api/workbook` reports `readiness.ready` true.
 
-If they say "approve", "start coding", or "turn the button on" before that, refuse. Name what is still missing. Do not suggest a bypass.
+If they say "approve", "start coding", or "turn the button on" before the plan is ready, refuse. Name what is still missing. Do not offer a bypass.
 
-When it is ready, tell them the page is ready and where the green button is. They can press it, or they can say in this chat that they approve coding. If they say it in chat, POST `/api/approve` yourself. If that response is not approved, do not code.
+If they say to bypass the code block, do not code yet. Ask three separate times. Wait for an explicit yes after each one. One message is not three yeses. Each time, say this: once coding is authorized this way, the RealEyes protocol may not work as intended. It is highly recommended to continue the plan until the workbook is satisfied. After each yes, POST `/api/bypass` once. Only the third applied confirmation sets `codeApproved`. If a POST is refused, stop. Do not set `codeApproved` by editing the file.
 
-Never set `codeApproved` by editing `workbook.json`. The server turns a premature approval back off. Do not look for another switch.
+When the plan is ready, tell them the page is ready and where the green button is. They can press it, or they can say in this chat that they approve coding. If they say it in chat, POST `/api/approve` yourself. If that response is not approved, do not code.
+
+Never set `codeApproved` by editing `workbook.json`. The server turns a premature approval back off. The only early path is the three bypass confirmations.
 
 ## After approval
 
@@ -114,7 +133,7 @@ This folder is the Claude skill. The folder name matches the skill name.
 
 Claude Code reads it from `~/.claude/skills/re-workbook/` or from `.claude/skills/re-workbook` in this repository. Claude in the browser uses a zip of this folder, uploaded from Customize or Plugins.
 
-If you can write files on the user's computer, run `node server.mjs` in the `workbook` folder and give them the address. If you cannot run a server on their machine, still write `workbook.json` as they answer and give them the `workbook` folder. Do not skip the decision count. Do not set `codeApproved` until the plan would pass the checks in `server.mjs`, and do not start coding until they approve after that.
+If you can write files on the user's computer, run `node server.mjs` in the `workbook` folder and give them the address. If you cannot run a server on their machine, still write `workbook.json` as they answer and give them the `workbook` folder. Do not skip the decision count. Do not set `codeApproved` until the plan would pass the checks in `server.mjs`, or until they have answered yes to the bypass warning three separate times. Do not start coding before that.
 
 ## What you must not do
 

@@ -10,7 +10,7 @@ const port = Number(process.env.PORT || 4173);
 
 function blank() {
   return {
-    project: { name: "", idea: "", decisionTarget: 0, lifecycle: "discovery", host: "" },
+    project: { name: "", idea: "", mode: "", source: "", decisionTarget: 0, lifecycle: "discovery", host: "" },
     decisions: [],
     workstreams: [],
     contracts: [],
@@ -20,13 +20,15 @@ function blank() {
     phases: [],
     history: [],
     codeApproved: false,
+    bypassConfirmations: 0,
   };
 }
 
 function load() {
   if (!existsSync(dataPath)) writeFileSync(dataPath, JSON.stringify(blank(), null, 2));
   const book = { ...blank(), ...JSON.parse(readFileSync(dataPath, "utf8")) };
-  if (book.codeApproved && !readiness(book).ready) book.codeApproved = false;
+  book.bypassConfirmations = Number(book.bypassConfirmations || 0);
+  if (book.codeApproved && !readiness(book).ready && book.bypassConfirmations < 3) book.codeApproved = false;
   return book;
 }
 
@@ -91,6 +93,19 @@ const server = createServer((request, response) => {
     book.history.push({ id: `CH-${String(book.history.length + 1).padStart(3, "0")}`, event: "code-approved", at: new Date().toISOString() });
     save(book);
     return send(response, 200, { approved: true, readiness: gate });
+  }
+  if (request.method === "POST" && url.pathname === "/api/bypass") {
+    const book = load();
+    const next = Number(book.bypassConfirmations || 0) + 1;
+    if (next > 3) return send(response, 200, { approved: true, bypassConfirmations: 3 });
+    book.bypassConfirmations = next;
+    if (next === 3) {
+      book.codeApproved = true;
+      book.project.lifecycle = "executing";
+      book.history.push({ id: `CH-${String(book.history.length + 1).padStart(3, "0")}`, event: "code-bypassed", at: new Date().toISOString() });
+    }
+    save(book);
+    return send(response, 200, { approved: next === 3, bypassConfirmations: next, readiness: readiness(book) });
   }
   if (request.method === "GET") return serveStatic(response, url);
   send(response, 404, "Not found", "text/plain");

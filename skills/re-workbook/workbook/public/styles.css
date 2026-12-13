@@ -10,6 +10,7 @@ button { font: inherit; }
 .tab.on { background: #1c1915; color: #f3efe6; }
 .go { background: #2f6b45; color: #f3efe6; border-color: #2f6b45; }
 .go:disabled { background: #d9d2c5; color: #5c564e; border-color: #d9d2c5; }
+.stop { height: 2.6rem; border-radius: 8px; border: 1px solid #8c3d2f; background: #fffcf7; color: #8c3d2f; padding: 0 0.8rem; }
 table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.4rem; border-top: 1px solid #d9d2c5; }
 .muted { color: #5c564e; }

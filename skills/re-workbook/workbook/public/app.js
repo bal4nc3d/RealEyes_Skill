@@ -45,7 +45,9 @@ function draw() {
   } else if (gate.ready) {
     code.innerHTML = `<h2>Coding</h2><p>The plan is complete. Press the button, or tell the chat that you approve coding. The agent will not start before one of those happens.</p><button class="go" id="approve" type="button">Approve coding</button>`;
   } else {
-    code.innerHTML = `<h2>Coding</h2><p class="warn">Coding stays off. The green button is not here yet because the plan is not finished. If your agent tells you to approve coding now, tell it to read the skill again.</p>`;
+    const passed = Number(book.bypassConfirmations || 0);
+    const warning = "Once coding is authorized this way, the RealEyes protocol may not work as intended. It is highly recommended to continue the plan until the workbook is satisfied.";
+    code.innerHTML = `<h2>Coding</h2><p class="warn">Coding stays off. The green button is not here yet because the plan is not finished. If your agent tells you to approve coding now, tell it to read the skill again.</p><p>${warning}</p><p>Bypass confirmations: ${passed} of 3. Each one is separate.</p><button class="stop" id="bypass" type="button">${passed === 0 ? "Bypass the plan" : `Confirm bypass ${passed + 1} of 3`}</button>`;
   }
 }
 
@@ -62,14 +64,18 @@ document.body.addEventListener("click", async (event) => {
     draw();
     return;
   }
-  if (event.target.id !== "approve") return;
-  event.target.disabled = true;
-  const response = await fetch("/api/approve", { method: "POST" });
-  if (!response.ok) {
-    event.target.disabled = false;
+  if (event.target.id === "approve") {
+    event.target.disabled = true;
+    const response = await fetch("/api/approve", { method: "POST" });
+    if (!response.ok) event.target.disabled = false;
+    else await refresh();
     return;
   }
-  await refresh();
+  if (event.target.id !== "bypass") return;
+  event.target.disabled = true;
+  const response = await fetch("/api/bypass", { method: "POST" });
+  if (!response.ok) event.target.disabled = false;
+  else await refresh();
 });
 
 refresh();
