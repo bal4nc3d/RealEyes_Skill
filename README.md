@@ -2,11 +2,11 @@
 
 <p align="center"><img src="logo.jpg" alt="RealEyes" width="280"></p>
 
-This is the agent-skill version of RealEyes. It is not the hosted RealEyes site, and it does not change that project.
+This is the agent-skill called RealEyes.
 
-An agent reads this skill, builds the workbook where the user wants it, and runs the planning protocol in the same chat. The user types `re-workbook`. They do not copy a prompt back and forth.
+An agent reads this skill, builds the RealEyes workbook where the user wants it, and runs the planning protocol in the same chat. The user types `re-workbook`.
 
-The user decides what the product is for. The agent decides how to build it. The agent has to name every purpose decision it can find, at least 20 for a simple product and 50 to 100 when the product remembers data or serves more than one person, and then ask them one at a time. Coding stays off until the workbook's green button is available and the user approves it there or in the chat.
+The user decides what the product is for. The agent decides how to build it. The agent has to name every purpose decision it can find, at least 20 for a simple product and 50 to 100 when the product remembers data or serves more than one person (public facing service), and then ask them one at a time. Coding stays off until the workbook's green button is available and the user approves it in the workbook or via the chat.
 
 ## Test it as your own skill first
 
