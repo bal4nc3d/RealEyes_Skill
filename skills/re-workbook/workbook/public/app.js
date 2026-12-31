@@ -1,11 +1,11 @@
 const sheets = [
-  ["decisions", "Decisions", ["ID", "Decision", "Selection", "Status", "Implementation", "Dependencies"], (row) => [row.id, row.label, row.ownerSelection, row.decisionStatus, row.implementation, row.dependencies]],
-  ["workstreams", "Workstreams", ["ID", "Scope", "Depends on", "Files", "Tests", "Status"], (row) => [row.id, row.label, row.dependsOn, row.files, row.tests, row.workflowStatus]],
-  ["contracts", "Contracts", ["ID", "Contract", "Inputs", "Outputs", "Tests"], (row) => [row.id, row.label, row.inputs, row.outputs, row.tests]],
-  ["handoffs", "Integration", ["ID", "File", "Check", "Owner", "Next"], (row) => [row.id, row.compatibility, row.evidenceRequired, row.owner, row.nextAuthorizedAction]],
-  ["risks", "Risks", ["ID", "Category", "Risk", "Owner"], (row) => [row.id, row.category, row.label, row.owner]],
-  ["acceptance", "Acceptance", ["ID", "Area", "Check", "Owner"], (row) => [row.id, row.area, row.label, row.owner]],
-  ["phases", "Delivery", ["ID", "Phase", "Exit", "Owner", "Target"], (row) => [row.id, row.label, row.exitCriterion, row.owner, row.target]],
+  ["decisions", "Decisions", ["ID", "Decision", "Recommended", "Selection", "Answered", "Progress", "Implementation", "Dependencies"], (row) => [row.id, decisionText(row), row.recommended, row.ownerSelection, row.decisionStatus, row.progressStatus, row.implementation, row.dependencies]],
+  ["workstreams", "Workstreams", ["ID", "Scope", "Depends on", "Files", "Tests", "Progress"], (row) => [row.id, row.label, row.dependsOn, row.files, row.tests, row.progressStatus]],
+  ["contracts", "Contracts", ["ID", "Contract", "Inputs", "Outputs", "Tests", "Progress"], (row) => [row.id, row.label, row.inputs, row.outputs, row.tests, row.progressStatus]],
+  ["handoffs", "Integration", ["ID", "File", "Check", "Owner", "Next", "Progress"], (row) => [row.id, row.compatibility, row.evidenceRequired, row.owner, row.nextAuthorizedAction, row.progressStatus]],
+  ["risks", "Risks", ["ID", "Category", "Risk", "Owner", "Progress"], (row) => [row.id, row.category, row.label, row.owner, row.progressStatus]],
+  ["acceptance", "Acceptance", ["ID", "Area", "Check", "Owner", "Progress"], (row) => [row.id, row.area, row.label, row.owner, row.progressStatus]],
+  ["phases", "Delivery", ["ID", "Phase", "Exit", "Owner", "Target", "Progress"], (row) => [row.id, row.label, row.exitCriterion, row.owner, row.target, row.progressStatus]],
 ];
 
 let current = "decisions";
@@ -15,10 +15,22 @@ function cell(value) {
   return value == null || value === "" ? "—" : String(value);
 }
 
+function decisionText(row) {
+  const parts = [row.label, row.brief, row.reason, row.note].filter((item) => String(item ?? "").trim());
+  if (row.options && typeof row.options === "object") {
+    const options = Object.entries(row.options).map(([key, value]) => `${key}: ${value}`).join(" ");
+    if (options) parts.push(options);
+  }
+  return parts.join(" — ");
+}
+
 function table(spec, rows) {
   const head = spec[2].map((item) => `<th>${item}</th>`).join("");
   const body = rows.length
-    ? rows.map((row) => `<tr>${spec[3](row).map((item) => `<td>${cell(item)}</td>`).join("")}</tr>`).join("")
+    ? rows.map((row) => {
+        const done = String(row.progressStatus || "").trim() === "done";
+        return `<tr class="${done ? "done" : ""}">${spec[3](row).map((item) => `<td>${cell(item)}</td>`).join("")}</tr>`;
+      }).join("")
     : `<tr><td colspan="${spec[2].length}">Nothing recorded yet.</td></tr>`;
   return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
 }
@@ -26,6 +38,7 @@ function table(spec, rows) {
 function draw() {
   const book = state.book;
   const gate = state.readiness;
+  const marks = state.progress || {};
   document.querySelector("#name").textContent = book.project.name || "Workbook";
   document.querySelector("#idea").textContent = book.project.idea || "The agent has not recorded the product yet.";
   const approved = (book.decisions || []).filter((item) => item.decisionStatus === "approved" && item.ownerSelection).length;
@@ -33,6 +46,8 @@ function draw() {
   document.querySelector("#count").textContent = target
     ? `${approved} of ${target} decisions answered. The agent asks these one at a time in the chat.`
     : "The agent has not finished finding the decisions yet. It should tell you the number before the first question.";
+  document.querySelector("#progress").textContent = marks.summary
+    || "Still open counts every tracked row that is not done. Deferred rows are included.";
   document.querySelector("#missing").innerHTML = gate.ready
     ? "<li>The plan is complete. Coding can be approved.</li>"
     : gate.missing.map((item) => `<li>${item}</li>`).join("");

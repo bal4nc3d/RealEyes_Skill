@@ -19,12 +19,18 @@
         <li>Stay in the chat. Answer one decision at a time there. Do not paste prompts back and forth.</li>
         <li>This page updates as the agent records each answer. The count at the top is how many decisions it found.</li>
         <li>Open a sheet to read the plan. You do not approve those answers again here.</li>
+        <li>Answered is the planning choice. Progress is shipped work. A green row is done. Open and deferred rows stay unmarked.</li>
+        <li>The still-open count includes deferred rows. It is not the unanswered-decision count.</li>
         <li>The green button appears only after the plan is finished. A bypass asks you to confirm three separate times. Until the third confirmation, coding stays off.</li>
       </ol>
     </section>
     <section class="card">
       <h2>Decisions</h2>
       <p id="count"></p>
+    </section>
+    <section class="card">
+      <h2>Progress</h2>
+      <p id="progress"></p>
     </section>
     <section class="card">
       <h2>Plan checklist</h2>

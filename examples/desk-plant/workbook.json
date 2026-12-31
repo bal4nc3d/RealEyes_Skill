@@ -1,0 +1,519 @@
+{
+  "example": true,
+  "exampleNote": "Invented example for the RealEyes skill. This is not a real product plan.",
+  "project": {
+    "name": "Desk Plant",
+    "idea": "Desk Plant reminds one person to water one houseplant on a desk, and records that it was watered. This workbook is an invented example.",
+    "mode": "new",
+    "source": "",
+    "decisionTarget": 20,
+    "lifecycle": "executing",
+    "host": "examples/desk-plant"
+  },
+  "decisions": [
+    {
+      "id": "D-001",
+      "label": "Who is Desk Plant for?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "A person who keeps one houseplant on a desk and forgets to water it.",
+      "dependencies": "none",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "Who is Desk Plant for?",
+      "options": {
+        "A": "A person who keeps one houseplant on a desk and forgets to water it.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-002",
+      "label": "Who is Desk Plant not for?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "Greenhouses, plant shops, and anyone managing more than one plant in the first version.",
+      "dependencies": "D-001",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "Who is Desk Plant not for?",
+      "options": {
+        "A": "Greenhouses, plant shops, and anyone managing more than one plant in the first version.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-003",
+      "label": "What job is Desk Plant hired to do?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "Remind the owner when the one desk plant needs water, and record that it was watered.",
+      "dependencies": "D-002",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What job is Desk Plant hired to do?",
+      "options": {
+        "A": "Remind the owner when the one desk plant needs water, and record that it was watered.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-004",
+      "label": "What does first success look like?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "The owner sees the plant, marks it watered, and the next reminder date moves forward.",
+      "dependencies": "D-003",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What does first success look like?",
+      "options": {
+        "A": "The owner sees the plant, marks it watered, and the next reminder date moves forward.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-005",
+      "label": "What can the owner do?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "Name the plant, set a watering interval, mark it watered, and see the next due day.",
+      "dependencies": "D-004",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What can the owner do?",
+      "options": {
+        "A": "Name the plant, set a watering interval, mark it watered, and see the next due day.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-006",
+      "label": "What must the owner not be able to do?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "The first version has no accounts, no sharing, and no second plant.",
+      "dependencies": "D-005",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What must the owner not be able to do?",
+      "options": {
+        "A": "The first version has no accounts, no sharing, and no second plant.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-007",
+      "label": "What is remembered tomorrow?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "The plant name, the interval, and the last watered day stay on this computer.",
+      "dependencies": "D-006",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What is remembered tomorrow?",
+      "options": {
+        "A": "The plant name, the interval, and the last watered day stay on this computer.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-008",
+      "label": "What is thrown away?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "A closed reminder is not kept as a history log in the first version.",
+      "dependencies": "D-007",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What is thrown away?",
+      "options": {
+        "A": "A closed reminder is not kept as a history log in the first version.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-009",
+      "label": "What happens when the same person comes back?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "The same plant and the same next due day are still there.",
+      "dependencies": "D-008",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What happens when the same person comes back?",
+      "options": {
+        "A": "The same plant and the same next due day are still there.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-010",
+      "label": "What happens when two people use it?",
+      "ownerSelection": "C",
+      "decisionStatus": "approved",
+      "implementation": "The first version is one person on one computer. Two people are out of scope.",
+      "dependencies": "D-009",
+      "recommended": "C",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What happens when two people use it?",
+      "options": {
+        "A": "The first version is one person on one computer. Two people are out of scope.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-011",
+      "label": "What does the owner see when it fails?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "If the saved plant cannot be read, the page says so and does not invent a due day.",
+      "dependencies": "D-010",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What does the owner see when it fails?",
+      "options": {
+        "A": "If the saved plant cannot be read, the page says so and does not invent a due day.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-012",
+      "label": "What is not in the first version?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "No phone app, no weather, no soil sensor, and no second plant.",
+      "dependencies": "D-011",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What is not in the first version?",
+      "options": {
+        "A": "No phone app, no weather, no soil sensor, and no second plant.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "done"
+    },
+    {
+      "id": "D-013",
+      "label": "What would make the result wrong even if the screens look finished?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "A reminder that stays due after the owner marks the plant watered.",
+      "dependencies": "D-012",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What would make the result wrong even if the screens look finished?",
+      "options": {
+        "A": "A reminder that stays due after the owner marks the plant watered.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "open"
+    },
+    {
+      "id": "D-014",
+      "label": "What would the owner consider lost?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "The plant name, the interval, or the last watered day.",
+      "dependencies": "D-013",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What would the owner consider lost?",
+      "options": {
+        "A": "The plant name, the interval, or the last watered day.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "open"
+    },
+    {
+      "id": "D-015",
+      "label": "How does the owner know a result is good enough?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "After watering, the page shows a next due day that matches the interval.",
+      "dependencies": "D-014",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "How does the owner know a result is good enough?",
+      "options": {
+        "A": "After watering, the page shows a next due day that matches the interval.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "open"
+    },
+    {
+      "id": "D-016",
+      "label": "What does the owner bring in?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "A plant name and a watering interval in days.",
+      "dependencies": "D-015",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What does the owner bring in?",
+      "options": {
+        "A": "A plant name and a watering interval in days.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "open"
+    },
+    {
+      "id": "D-017",
+      "label": "What does the owner take out?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "The next due day, and whether the plant is due today.",
+      "dependencies": "D-016",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What does the owner take out?",
+      "options": {
+        "A": "The next due day, and whether the plant is due today.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "open"
+    },
+    {
+      "id": "D-018",
+      "label": "Who else can see it?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "Only the person at that computer. Nothing is published.",
+      "dependencies": "D-017",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "Who else can see it?",
+      "options": {
+        "A": "Only the person at that computer. Nothing is published.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "open"
+    },
+    {
+      "id": "D-019",
+      "label": "What words does the owner use?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "Plant, watered, due, and interval.",
+      "dependencies": "D-018",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What words does the owner use?",
+      "options": {
+        "A": "Plant, watered, due, and interval.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "open"
+    },
+    {
+      "id": "D-020",
+      "label": "What must never happen?",
+      "ownerSelection": "A",
+      "decisionStatus": "approved",
+      "implementation": "The page must never mark the plant watered unless the owner said so.",
+      "dependencies": "D-019",
+      "recommended": "A",
+      "reason": "This keeps the first version to one plant, one person, and one watering reminder.",
+      "brief": "What must never happen?",
+      "options": {
+        "A": "The page must never mark the plant watered unless the owner said so.",
+        "B": "A wider first version that adds accounts, sharing, or more plants.",
+        "C": "Leave this undecided and guess during coding.",
+        "Custom": "They name a different purpose."
+      },
+      "progressStatus": "deferred"
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "W-01",
+      "label": "Save one plant and show the next due day.",
+      "owner": "builder",
+      "decision": "D-003",
+      "nextAction": "Keep the plant on this computer and update the due day after watering.",
+      "files": "plant.json",
+      "tests": "After the owner marks the plant watered, the page shows a next due day that matches the interval.",
+      "dependsOn": "none",
+      "progressStatus": "done"
+    },
+    {
+      "id": "W-02",
+      "label": "Show a clear failure when the saved plant cannot be read.",
+      "owner": "builder",
+      "decision": "D-011",
+      "nextAction": "Read the saved plant and refuse to invent a due day.",
+      "files": "plant.json",
+      "tests": "If plant.json cannot be read, the page says so and shows no due day.",
+      "dependsOn": "W-01",
+      "progressStatus": "open"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C-01",
+      "label": "The saved plant is the only source of the due day.",
+      "owner": "builder",
+      "inputs": "Plant name, interval, last watered day.",
+      "outputs": "Next due day, and whether the plant is due today.",
+      "authority": "plant.json",
+      "tests": "The due day on the page matches plant.json.",
+      "consumers": "W-02",
+      "changeProtocol": "Change plant.json and the page together.",
+      "progressStatus": "done"
+    },
+    {
+      "id": "C-02",
+      "label": "A missing or unreadable plant is a visible failure.",
+      "owner": "builder",
+      "inputs": "The saved plant file.",
+      "outputs": "A failure message, or the plant.",
+      "authority": "plant.json",
+      "tests": "A missing file shows the failure message.",
+      "consumers": "the owner",
+      "changeProtocol": "Do not invent a due day when the file cannot be read.",
+      "progressStatus": "open"
+    }
+  ],
+  "handoffs": [
+    {
+      "id": "I-01",
+      "compatibility": "plant.json",
+      "evidenceRequired": "The page reads the saved plant and shows the next due day.",
+      "owner": "builder",
+      "nextAuthorizedAction": "Build the failure page.",
+      "progressStatus": "done"
+    },
+    {
+      "id": "I-02",
+      "compatibility": "plant.json",
+      "evidenceRequired": "A missing plant.json shows the failure message on the running page.",
+      "owner": "builder",
+      "nextAuthorizedAction": "Stop until that check passes.",
+      "progressStatus": "open"
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-01",
+      "category": "data",
+      "label": "The saved plant could be lost if the file is overwritten.",
+      "owner": "builder",
+      "nextReview": "When watering writes the file.",
+      "progressStatus": "done"
+    },
+    {
+      "id": "R-02",
+      "category": "scope",
+      "label": "A second plant would change the first version.",
+      "owner": "builder",
+      "nextReview": "If the owner asks for another plant.",
+      "progressStatus": "deferred"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "A-01",
+      "area": "water",
+      "label": "Marking the plant watered moves the next due day forward by the interval.",
+      "owner": "builder",
+      "priority": "must",
+      "progressStatus": "done"
+    },
+    {
+      "id": "A-02",
+      "area": "failure",
+      "label": "A missing plant file shows a failure and no invented due day.",
+      "owner": "builder",
+      "priority": "must",
+      "progressStatus": "open"
+    }
+  ],
+  "phases": [
+    {
+      "id": "P-01",
+      "label": "One plant reminder",
+      "exitCriterion": "The owner can name the plant, mark it watered, and see the next due day.",
+      "owner": "builder",
+      "target": "First version",
+      "progressStatus": "done"
+    },
+    {
+      "id": "P-02",
+      "label": "Visible failure",
+      "exitCriterion": "A missing plant file shows the failure message on the running page.",
+      "owner": "builder",
+      "target": "First version",
+      "progressStatus": "open"
+    }
+  ],
+  "history": [
+    {
+      "id": "CH-001",
+      "event": "plan-filled",
+      "at": "2026-12-31T16:00:00.000Z",
+      "note": "Invented example plan. Coding is shown as already approved so the page can show progress."
+    },
+    {
+      "id": "CH-002",
+      "event": "code-approved",
+      "at": "2026-12-31T16:05:00.000Z",
+      "note": "Example approval. Not a real product."
+    },
+    {
+      "id": "CH-003",
+      "event": "progress-marked",
+      "at": "2026-12-31T16:10:00.000Z",
+      "note": "Some rows are done, some stay open, and two rows are deferred."
+    }
+  ],
+  "codeApproved": true,
+  "bypassConfirmations": 0
+}
