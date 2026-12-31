@@ -1,6 +1,6 @@
 :root { color: #1c1915; background: #f3efe6; font-family: "Source Sans 3", "Segoe UI", sans-serif; }
 body { margin: 0; }
-main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+main { max-width: 78rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
 h1, h2 { font-family: Georgia, serif; font-weight: 500; }
 .mark { letter-spacing: 0.08em; text-transform: uppercase; color: #8c3d2f; font-size: 0.8rem; }
 .card, nav { background: #fffcf7; border: 1px solid #d9d2c5; border-radius: 8px; padding: 1rem 1.1rem; margin-top: 0.8rem; }
@@ -15,3 +15,5 @@ table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.4rem; border-top: 1px solid #d9d2c5; }
 .muted { color: #5c564e; }
 .warn { color: #8c3d2f; }
+tr.done td { background: #dceadf; color: #1c1915; }
+#sheet { overflow-x: auto; }

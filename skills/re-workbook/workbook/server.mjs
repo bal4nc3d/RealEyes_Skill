@@ -8,6 +8,8 @@ const dataPath = join(root, "workbook.json");
 const publicDir = join(root, "public");
 const port = Number(process.env.PORT || 4173);
 
+const PROGRESS_SHEETS = ["decisions", "workstreams", "contracts", "handoffs", "risks", "acceptance", "phases"];
+
 function blank() {
   return {
     project: { name: "", idea: "", mode: "", source: "", decisionTarget: 0, lifecycle: "discovery", host: "" },
@@ -28,7 +30,11 @@ function load() {
   if (!existsSync(dataPath)) writeFileSync(dataPath, JSON.stringify(blank(), null, 2));
   const book = { ...blank(), ...JSON.parse(readFileSync(dataPath, "utf8")) };
   book.bypassConfirmations = Number(book.bypassConfirmations || 0);
-  if (book.codeApproved && !readiness(book).ready && book.bypassConfirmations < 3) book.codeApproved = false;
+  const premature = Boolean(book.codeApproved) && !readiness(book).ready && book.bypassConfirmations < 3;
+  if (premature) {
+    book.codeApproved = false;
+    save(book);
+  }
   return book;
 }
 
@@ -64,9 +70,31 @@ export function readiness(book) {
   return { ready: missing.length === 0, missing };
 }
 
+export function progress(book) {
+  const rows = PROGRESS_SHEETS.flatMap((sheet) => (Array.isArray(book[sheet]) ? book[sheet] : []));
+  const done = rows.filter((row) => String(row.progressStatus ?? "").trim() === "done").length;
+  const deferred = rows.filter((row) => String(row.progressStatus ?? "").trim() === "deferred").length;
+  const open = rows.filter((row) => String(row.progressStatus ?? "").trim() === "open").length;
+  const unmarked = rows.length - done - deferred - open;
+  const stillOpen = rows.length - done;
+  return {
+    tracked: rows.length,
+    done,
+    open,
+    deferred,
+    unmarked,
+    stillOpen,
+    deferredIncluded: true,
+    summary: stillOpen === 0
+      ? "0 still open. Deferred rows are included in this count."
+      : `${stillOpen} still open, including ${deferred} deferred. Deferred rows are included in this count.`,
+  };
+}
+
 function send(response, status, body, type = "application/json") {
   response.writeHead(status, { "content-type": type, "cache-control": "no-store" });
-  response.end(typeof body === "string" ? body : JSON.stringify(body));
+  if (Buffer.isBuffer(body) || typeof body === "string") response.end(body);
+  else response.end(JSON.stringify(body));
 }
 
 function serveStatic(response, url) {
@@ -81,8 +109,7 @@ const server = createServer((request, response) => {
   const url = new URL(request.url, `http://${request.headers.host}`);
   if (request.method === "GET" && url.pathname === "/api/workbook") {
     const book = load();
-    save(book);
-    return send(response, 200, { book, readiness: readiness(book) });
+    return send(response, 200, { book, readiness: readiness(book), progress: progress(book) });
   }
   if (request.method === "POST" && url.pathname === "/api/approve") {
     const book = load();
@@ -92,7 +119,7 @@ const server = createServer((request, response) => {
     book.project.lifecycle = "executing";
     book.history.push({ id: `CH-${String(book.history.length + 1).padStart(3, "0")}`, event: "code-approved", at: new Date().toISOString() });
     save(book);
-    return send(response, 200, { approved: true, readiness: gate });
+    return send(response, 200, { approved: true, readiness: gate, progress: progress(book) });
   }
   if (request.method === "POST" && url.pathname === "/api/bypass") {
     const book = load();
@@ -105,14 +132,14 @@ const server = createServer((request, response) => {
       book.history.push({ id: `CH-${String(book.history.length + 1).padStart(3, "0")}`, event: "code-bypassed", at: new Date().toISOString() });
     }
     save(book);
-    return send(response, 200, { approved: next === 3, bypassConfirmations: next, readiness: readiness(book) });
+    return send(response, 200, { approved: next === 3, bypassConfirmations: next, readiness: readiness(book), progress: progress(book) });
   }
   if (request.method === "GET") return serveStatic(response, url);
   send(response, 404, "Not found", "text/plain");
 });
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  server.listen(port, () => {
+  server.listen(port, "0.0.0.0", () => {
     console.log(`RealEyes workbook at http://127.0.0.1:${port}`);
   });
 }

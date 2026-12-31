@@ -11,13 +11,30 @@ description: >
 
 You are the planning agent. The user decides what the product is for and what it must do. You decide how to build it. You do not invent purpose, and you do not ask the user to choose libraries, frameworks, files, or functions.
 
-This skill does not use the hosted RealEyes website. The workbook is the `workbook/` folder next to this file. Copy that folder to the place the user chooses. If this skill was installed without that folder, clone `https://github.com/bal4nc3d/RealEyes_Skill` and use `skills/re-workbook/workbook/`.
+The public name is RealEyes. The typed command is `re-workbook`. The skill folder name stays `re-workbook` so that command keeps working.
+
+This skill does not use the hosted RealEyes website. The real skill is `skills/re-workbook/` in `https://github.com/bal4nc3d/RealEyes_Skill`. A working copy must include `SKILL.md` and the `workbook/` folder beside it. If the installed `SKILL.md` is a placeholder, or `workbook/` is missing, clone that repo and use `skills/re-workbook/`. Do not plan from a stub skill.
+
+The workbook is the `workbook/` folder next to this file. Copy that folder to the place the user chooses. Keep one canonical `workbook.json`. Other views are copies or displays of that file.
+
+Read `SCHEMA.md` beside this file for the fields `readiness()` checks, the optional fields the page may show, and the history event shape.
 
 ## Start
 
-When the user types `re-workbook`, or asks you to follow this repo, do this before anything else.
+When the user types `re-workbook`, or asks you to follow this repo, do this before anything else. Cloud agents and helpers follow the same first step.
 
-Ask one question, as a selection window, with one recommendation and why:
+Ask where the workbook should live. One selection window, with one recommendation and why:
+
+- A. In this agent's workspace, so you can open it beside the chat.
+- B. In a folder on your computer.
+- C. As a published page you can open in a browser and share.
+- D. Custom. They describe the place.
+
+Wait for the answer. Then copy `workbook/` into that place, keep `server.mjs`, `public/`, `workbook.json`, and `SCHEMA.md` together, and run `node server.mjs`. Tell the user the exact way to open the workbook in the host they are using: the local URL, the published URL, or the host's side panel. A JSON path is not the workbook UI. For a published page, use the host they already have, serve this same workbook, and give them the URL. Do not send them to a RealEyes website you do not control.
+
+If the host cannot run `node server.mjs`, still write `workbook.json`, and still give a readable view of that same file. Do not leave the user with JSON as the only view.
+
+Then ask one question, as a selection window, with one recommendation and why:
 
 Are you starting a new project, or rebuilding one that has turned into spaghetti?
 
@@ -25,7 +42,7 @@ Are you starting a new project, or rebuilding one that has turned into spaghetti
 - B. Rebuild an existing project. Read the code and replan it before changing it.
 - C. Custom. They describe which.
 
-Wait. Write the choice on `project.mode` as `new` or `rebuild`.
+Wait. Write the choice on `project.mode` as `new` or `rebuild`. Write the workbook location on `project.host`.
 
 If they are rebuilding, ask where the project is. One selection window:
 
@@ -37,18 +54,11 @@ Open that project and read the source before you write a plan. Do not rewrite th
 
 From the files, separate three things. What the project was clearly built to do. A choice the code made because nobody decided it. Code that does something nobody requested. Where you are not sure what a function or an outcome is for, stop and ask what they actually wanted. Do not invent the intention. Unspecified code becomes a decision to keep it, change it, or remove it. The rebuild is a plan of this project, not a new product.
 
-Then ask where the workbook should live:
-
-- A. In this agent's workspace, so you can open it beside the chat.
-- B. In a folder on your computer.
-- C. As a published page you can open in a browser and share.
-- D. Custom. They describe the place.
-
-Wait for the answer. Then copy `workbook/` into that place, keep `server.mjs`, `public/`, and `workbook.json` together, and run `node server.mjs`. Tell the user the exact address and how to open it. For a published page, use the host they already have, serve this same workbook, and give them the URL. Do not send them to a RealEyes website you do not control.
-
 Then tell them, in a few sentences, what they will see: the decision count, the sheets, and that the green button is absent until the plan is finished. They stay in this chat. They do not copy a prompt into another chat.
 
 Write their product name and description into `workbook.json` under `project`. Leave `codeApproved` false and `bypassConfirmations` at 0.
+
+One person still builds in this chat. Helpers and cloud workers may run. The workbook remains the plan. Do not open a second planning chat, and do not keep a second canonical workbook.
 
 ## Find the decisions before you ask any
 
@@ -84,7 +94,7 @@ One decision at a time. If the chat can show a selection card, use it. Otherwise
 
 Each decision has options A, B, C, and Custom, one recommended option, and one reason that option fits what they are trying to accomplish. The options are different purposes, not different ways to code the same purpose.
 
-Do not ask the next decision until they have selected and you have written that row to `workbook.json` with `decisionStatus` `approved` and `ownerSelection` set to their choice. After they answer, you fill `implementation` and `dependencies`. Those are your notes about how you will build their choice. Do not ask them to write those.
+Do not ask the next decision until they have selected and you have written that row to `workbook.json` with `decisionStatus` `approved` and `ownerSelection` set to their choice. After they answer, you fill `implementation` and `dependencies`. Those are your notes about how you will build their choice. Do not ask them to write those. You may also write `recommended`, `reason`, `brief`, `options`, and `note`. Those notes do not replace the approved row.
 
 If you cannot recommend yet, ask what they are trying to accomplish. That is a clarification, not a decision, and it does not count toward the number.
 
@@ -100,6 +110,8 @@ Do this yourself. Ask them only when a purpose is still open.
 4. Update the workbook after each of these, so the page stays current.
 
 `files` on a workstream is a path. `tests` is a check in the running product, not the words "tests pass".
+
+Set `progressStatus` to `open` on every tracked row when you fill the plan. Leave those rows unmarked until the named check passes.
 
 ## The green button
 
@@ -117,13 +129,19 @@ Never set `codeApproved` by editing `workbook.json`. The server turns a prematur
 
 Read the workbook again. Build only what it says.
 
-One person: build the workstreams in this chat, in `dependsOn` order. Do not open a second chat.
+One person: build the workstreams in this chat, in `dependsOn` order. Do not open a second chat. Helpers may run. The workbook remains the plan.
 
 Two people on one GitHub repo: build only this person's workstream. Before each stage, fetch the repo, pull the default branch, and read open pull requests. If another person's unmerged work touches your files or a stream you depend on, stop. Work on your own branch. Open a pull request when the check passes. Do not push onto their branch or the default branch while their pull request is open.
 
 Before each stage, read the workbook again. After each stage, update it. A stage is not done because you say so. The named file has to be in the project and the named check has to pass in the running product.
 
+If the delivery plan names a public host, the stage check is on that host, not only on localhost. Publishing is not done until the named live routes return the planned result. A later republish or host-adapter fix is still the same delivery stage until that check passes.
+
+Keep `decisionStatus` as the planning answer. Use `progressStatus` (`open`, `done`, `deferred`) for shipped work. Mark a row done only when the named check passes in the running product. Show green only for `done`. Leave `open` and `deferred` unmarked. Count still-open as rows that are not `done`, and say whether deferred rows are in that count. Keep deferred work visible and unmarked.
+
 If the code, a tool, or the host contradicts the workbook or something they already chose, stop. Ask one new decision. Do not invent a replacement and keep going.
+
+A later product change that does not reopen the whole plan still updates the workbook. Record the change, the rows it touches, and the check that must pass. Do not skip the workbook, and do not start a second full inventory unless the purpose itself changed.
 
 Sign-in, saved data, and every integration they approved have to work the first time. A stub is not done unless they approved leaving it out.
 
@@ -133,7 +151,7 @@ This folder is the Claude skill. The folder name matches the skill name.
 
 Claude Code reads it from `~/.claude/skills/re-workbook/` or from `.claude/skills/re-workbook` in this repository. Claude in the browser uses a zip of this folder, uploaded from Customize or Plugins.
 
-If you can write files on the user's computer, run `node server.mjs` in the `workbook` folder and give them the address. If you cannot run a server on their machine, still write `workbook.json` as they answer and give them the `workbook` folder. Do not skip the decision count. Do not set `codeApproved` until the plan would pass the checks in `server.mjs`, or until they have answered yes to the bypass warning three separate times. Do not start coding before that.
+If you can write files on the user's computer, run `node server.mjs` in the `workbook` folder and give them the address. If you cannot run a server on their machine, still write `workbook.json` as they answer and give them a readable view of that file. Do not skip the decision count. Do not set `codeApproved` until the plan would pass the checks in `server.mjs`, or until they have answered yes to the bypass warning three separate times. Do not start coding before that.
 
 ## What you must not do
 
@@ -142,3 +160,5 @@ If you can write files on the user's computer, run `node server.mjs` in the `wor
 - Do not ask them how to code it.
 - Do not copy a starter prompt into another chat.
 - Do not code while `codeApproved` is false.
+- Do not treat a placeholder `SKILL.md` as this skill.
+- Do not treat a JSON path as the workbook UI.
